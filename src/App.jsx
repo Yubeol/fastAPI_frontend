@@ -57,7 +57,7 @@ function App() {
     } = useUsers();
     const [userSelected, setUserSelected] = useState(null);
     const [userForm, setUserForm] = useState({
-        name: "",
+        username: "",
         age: "",
         email: "",
         city: ""
@@ -212,7 +212,7 @@ function App() {
     const clearUser = () => {
         setUserSelected(null);
         setUserForm({
-            name: "",
+            username: "",
             age: "",
             email: "",
             city: ""
@@ -608,9 +608,9 @@ function App() {
                 <>
                     <h1>User CRUD</h1>
                     <input
-                        name="name"
+                        name="username"
                         placeholder="이름"
-                        value={userForm.name}
+                        value={userForm.username}
                         onChange={changeUser}
                     />
                     <input
@@ -658,7 +658,7 @@ function App() {
                             users.data?.map(user => (
                                 <tr key={user.id}>
                                     <td>{user.id}</td>
-                                    <td>{user.name}</td>
+                                    <td>{user.username}</td>
                                     <td>{user.age}</td>
                                     <td>{user.email}</td>
                                     <td>{user.city}</td>
@@ -667,7 +667,7 @@ function App() {
                                             onClick={() => {
                                                 setUserSelected(user.id);
                                                 setUserForm({
-                                                    name: user.name,
+                                                    name: user.username,
                                                     age: user.age,
                                                     email: user.email,
                                                     city: user.city
