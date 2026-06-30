@@ -14,7 +14,7 @@ const api = axios.create({
 
 export const getEmployees = async () => {
 
-    const { data } = await api.get("/employee");
+    const { data } = await api.get("/employees");
 
     return data;
 
@@ -23,7 +23,7 @@ export const getEmployees = async () => {
 export const createEmployee = async (employee) => {
 
     const { data } = await api.post(
-        "/employee",
+        "/employees",
         employee
     );
 
@@ -35,7 +35,7 @@ export const updateEmployee = async ({ id, employee }) => {
 
     const { data } = await api.put(
 
-        `/employee/${id}`,
+        `/employees/${id}`,
 
         employee
 
@@ -49,7 +49,7 @@ export const deleteEmployee = async (id) => {
 
     const { data } = await api.delete(
 
-        `/employee/${id}`
+        `/employees/${id}`
 
     );
 
